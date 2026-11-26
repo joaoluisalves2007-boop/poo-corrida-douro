@@ -1,4 +1,3 @@
-
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -58,6 +57,23 @@ public class GameChecks {
             Game g = game(0, 0, 30); DiceSource d = new ScriptedDice(3, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6);
             while (!g.isFinished()) g.playTurn(d.next());
             return g.getWinner().getName() + " wins " + g.positions(); });
+
+        // --- NOVOS TESTES DE NOVEMBRO (8 verificações) ---
+        check("Cell 28 return (Greve)", "(25,0)", "roll 3 (lands 28)", "(21, 0)", () -> { Game g = game(25, 0, 30); g.playTurn(3); return g.positions(); });
+        check("Cell 22 advance (Vento)", "(20,0)", "roll 2 (lands 22)", "(27, 0)", () -> { Game g = game(20, 0, 30); g.playTurn(2); return g.positions(); });
+        check("Advance cell rejects backward target", "-", "AdvanceCell(10,5)", "EXC IllegalArgumentException", () -> new AdvanceCell(10, 5, "x").describe());
+        check("Player constructor overload", "-", "Player(A) vs Player(A,7)", "0/7", () -> new Player("A").getPosition() + "/" + new Player("A", 7).getPosition());
+        check("Round counter advances", "(0,0)", "4 rolls", "3", () -> { Game g = game(0, 0, 30); for (int r : new int[]{1, 1, 1, 1}) g.playTurn(r); return "" + g.getRound(); });
+        check("Restart mid-game then play", "(4,2) round 2", "restart, roll 1", "(1, 0)", () -> { Game g = game(0, 0, 30); g.playTurn(4); g.playTurn(2); g.restart(); g.playTurn(1); return g.positions(); });
+        check("Random full game terminates", "(0,0), seed 7", "random rolls until finished", "true", () -> {
+            Game g = game(0, 0, 30); DiceSource d = new RandomDice(7); int n = 0;
+            while (!g.isFinished() && n++ < 1000) g.playTurn(d.next());
+            return "" + (g.isFinished() && n <= 60); });
+        check("Manual mode full game", "(0,0)", "manual strings parsed, 6s until finish", "J1", () -> {
+            Game g = game(0, 0, 30); int i = 0;
+            while (!g.isFinished()) g.playTurn(InputParser.parseRoll(i++ == 0 ? "3" : "6").getAsInt());
+            return g.getWinner().getName(); });
+
         System.out.printf("%nResult: %d passed, %d failed%n", passed, failed);
         System.exit(failed == 0 ? 0 : 1);
     }

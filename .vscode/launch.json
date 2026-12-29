@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "GameChecks",
+            "request": "launch",
+            "mainClass": "GameChecks",
+            "projectName": "poo-corrida-douro_6339e63c"
+        },
+        {
+            "type": "java",
             "name": "ConsoleUI",
             "request": "launch",
             "mainClass": "ConsoleUI",

@@ -1,5 +1,5 @@
 # import cairosvg
-adv={3:("Eléctrico 22",8),9:("Barco Rabelo",14),10:("Funicular",15),19:("Metro D. Luís",24),22:("Vento a favor",27)}
+adv={3:("Eléctrico 22",8),7:("Barco Rabelo",12),10:("Funicular",15),19:("Metro D. Luís",24),22:("Vento a favor",27)}
 ret={14:("Nevoeiro",10),17:("Escadas",11),25:("Maré cheia",20),28:("Greve",21)}
 P1,P2=12,16
 W,H=1600,1000

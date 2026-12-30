@@ -23,8 +23,8 @@ public class GameChecks {
         check("Advance effect", "(0,0)", "roll 3", "(8, 0)", () -> { Game g = game(0, 0, 30); g.playTurn(3); return g.positions(); });
         check("Return effect", "(15,0)", "roll 2 (lands 17)", "(11, 0)", () -> { Game g = game(15, 0, 30); g.playTurn(2); return g.positions(); });
         check("Return then advance (14->10->15)", "(12,0)", "roll 2 (lands 14)", "(15, 0)", () -> { Game g = game(12, 0, 30); g.playTurn(2); return g.positions(); });
-        check("Effect chaining 9->14->10->15", "(6,0)", "roll 3", "(15, 0)", () -> { Game g = game(6, 0, 30); g.playTurn(3); return g.positions(); });
-        check("Chain reports 3 effects", "(6,0)", "roll 3", "3", () -> { Game g = game(6, 0, 30); return "" + g.playTurn(3).effects().size(); });
+        check("Cell 7 advance (Barco Rabelo)", "(4,0)", "roll 3 (lands 7)", "(12, 0)", () -> { Game g = game(4, 0, 30); g.playTurn(3); return g.positions(); });
+        check("Chain reports 2 effects (14->10->15)", "(12,0)", "roll 2", "2", () -> { Game g = game(12, 0, 30); return "" + g.playTurn(2).effects().size(); });
         check("Boundary: exact finish", "(26,0)", "roll 4", "J1", () -> { Game g = game(26, 0, 30); g.playTurn(4); return g.getWinner().getName(); });
         check("Boundary: overshoot wins, pawn on 30", "(29,0)", "roll 6", "(30, 0)", () -> { Game g = game(29, 0, 30); g.playTurn(6); return g.positions(); });
         check("Boundary: return never below 1", "(0,0)", "board built with return target 0 rejected", "EXC IllegalArgumentException", () -> new ReturnCell(5, 0, "x").describe());
@@ -73,6 +73,9 @@ public class GameChecks {
             Game g = game(0, 0, 30); int i = 0;
             while (!g.isFinished()) g.playTurn(InputParser.parseRoll(i++ == 0 ? "3" : "6").getAsInt());
             return g.getWinner().getName(); });
+
+        check("Cell 19 advance (Metro)", "(17,0)", "roll 2 (lands 19)", "(24, 0)", () -> { Game g = game(17, 0, 30); g.playTurn(2); return g.positions(); });
+        check("Cell 25 return (Mare cheia)", "(23,0)", "roll 2 (lands 25)", "(20, 0)", () -> { Game g = game(23, 0, 30); g.playTurn(2); return g.positions(); });
 
         System.out.printf("%nResult: %d passed, %d failed%n", passed, failed);
         System.exit(failed == 0 ? 0 : 1);
